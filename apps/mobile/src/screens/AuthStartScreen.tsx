@@ -2,23 +2,26 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, Button, StyleSheet } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../App';
+import { useTranslation } from 'react-i18next';
 
 export default function AuthStartScreen({ navigation }: NativeStackScreenProps<RootStackParamList, 'AuthStart'>) {
   const [destination, setDestination] = useState('');
+  const { t } = useTranslation(['auth', 'common']);
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Connexion OTP</Text>
+      <Text style={styles.title}>{t('auth:title')}</Text>
       <TextInput
         style={styles.input}
-        placeholder="Email ou téléphone"
+        placeholder={t('auth:destinationLabel')}
         value={destination}
         onChangeText={setDestination}
       />
-      <Button title="Envoyer OTP" onPress={() => navigation.navigate('AuthVerify', { destination })} />
+      <Button title={t('common:actions.send')} onPress={() => navigation.navigate('AuthVerify', { destination })} />
       <View style={styles.actions}>
-        <Button title="Client" onPress={() => navigation.navigate('CustomerHome')} />
-        <Button title="Driver" onPress={() => navigation.navigate('DriverHome')} />
+        <Button title={t('auth:customer')} onPress={() => navigation.navigate('CustomerHome')} />
+        <Button title={t('auth:driver')} onPress={() => navigation.navigate('DriverHome')} />
+        <Button title={t('auth:settings')} onPress={() => navigation.navigate('Settings')} />
       </View>
     </View>
   );

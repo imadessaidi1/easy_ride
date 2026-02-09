@@ -1,0 +1,9 @@
+{
+  "customerTitle": "Demande de course",
+  "pickupPlaceholder": "Point de départ",
+  "dropoffPlaceholder": "Destination",
+  "statusTitle": "Statut",
+  "rideStatus": "Statut de course",
+  "driverSearch": "Recherche d'un chauffeur...",
+  "priceLabel": "Prix estimé: {{price}}"
+}

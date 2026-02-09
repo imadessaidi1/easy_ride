@@ -1,0 +1,7 @@
+{
+  "dashboardTitle": "Driver dashboard",
+  "offersTitle": "Offers",
+  "tripTitle": "Trip in progress",
+  "tripFlow": "Arrive -> Start -> Complete",
+  "complete": "Complete"
+}

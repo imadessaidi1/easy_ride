@@ -1,0 +1,32 @@
+{
+  "appName": "Easy Ride",
+  "nav": {
+    "login": "Login",
+    "customer": "Customer",
+    "driver": "Driver",
+    "admin": "Admin"
+  },
+  "actions": {
+    "send": "Send",
+    "save": "Save",
+    "requestRide": "Request ride",
+    "online": "Online",
+    "offline": "Offline"
+  },
+  "language": {
+    "label": "Language",
+    "fr": "French",
+    "en": "English"
+  },
+  "status": {
+    "waitingDriver": "Waiting for a driver...",
+    "noOffers": "No offers yet."
+  },
+  "admin": {
+    "usersTitle": "Users",
+    "usersHint": "Read-only user list.",
+    "ridesTitle": "Rides",
+    "ridesHint": "Ride list.",
+    "summary": "Last update {{date}} · {{count}} users"
+  }
+}

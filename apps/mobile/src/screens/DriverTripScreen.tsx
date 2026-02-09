@@ -1,12 +1,15 @@
 import React from 'react';
 import { View, Text, Button, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 export default function DriverTripScreen() {
+  const { t } = useTranslation(['driver']);
+
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Course en cours</Text>
-      <Text>Arrivée -> Démarrer -> Terminer</Text>
-      <Button title="Terminer" onPress={() => {}} />
+      <Text style={styles.title}>{t('driver:tripTitle')}</Text>
+      <Text>{t('driver:tripFlow')}</Text>
+      <Button title={t('driver:complete')} onPress={() => {}} />
     </View>
   );
 }

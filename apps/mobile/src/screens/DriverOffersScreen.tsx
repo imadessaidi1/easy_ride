@@ -2,13 +2,16 @@ import React from 'react';
 import { View, Text, Button, StyleSheet } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../App';
+import { useTranslation } from 'react-i18next';
 
 export default function DriverOffersScreen({ navigation }: NativeStackScreenProps<RootStackParamList, 'DriverOffers'>) {
+  const { t } = useTranslation(['driver', 'common']);
+
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Offres</Text>
-      <Text>Aucune offre active.</Text>
-      <Button title="Simuler accept" onPress={() => navigation.navigate('DriverTrip')} />
+      <Text style={styles.title}>{t('driver:offersTitle')}</Text>
+      <Text>{t('common:status.noOffers')}</Text>
+      <Button title={t('common:actions.save')} onPress={() => navigation.navigate('DriverTrip')} />
     </View>
   );
 }

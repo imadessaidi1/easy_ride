@@ -1,0 +1,32 @@
+{
+  "appName": "Easy Ride",
+  "nav": {
+    "login": "Connexion",
+    "customer": "Client",
+    "driver": "Chauffeur",
+    "admin": "Admin"
+  },
+  "actions": {
+    "send": "Envoyer",
+    "save": "Enregistrer",
+    "requestRide": "Demander une course",
+    "online": "En ligne",
+    "offline": "Hors ligne"
+  },
+  "language": {
+    "label": "Langue",
+    "fr": "Français",
+    "en": "Anglais"
+  },
+  "status": {
+    "waitingDriver": "En attente d'un chauffeur...",
+    "noOffers": "Aucune offre pour le moment."
+  },
+  "admin": {
+    "usersTitle": "Utilisateurs",
+    "usersHint": "Liste des utilisateurs (lecture seule).",
+    "ridesTitle": "Courses",
+    "ridesHint": "Liste des courses.",
+    "summary": "Dernière mise à jour {{date}} · {{count}} utilisateurs"
+  }
+}
