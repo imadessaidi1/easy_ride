@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "Easy Ride",
+    "slug": "easy-ride",
+    "scheme": "easyride",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "platforms": ["ios", "android"],
+    "jsEngine": "hermes"
+  }
+}

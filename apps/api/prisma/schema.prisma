@@ -1,0 +1,182 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CUSTOMER
+  DRIVER
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum RideStatus {
+  SEARCHING
+  NO_DRIVER_FOUND
+  MATCHED
+  DRIVER_ARRIVED
+  IN_PROGRESS
+  COMPLETED
+  CANCELED
+}
+
+enum SubscriptionStatus {
+  TRIAL
+  ACTIVE
+  PAST_DUE
+  CANCELED
+}
+
+enum OfferStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  EXPIRED
+}
+
+model User {
+  id              String   @id @default(uuid())
+  role            UserRole
+  email           String?  @unique
+  phone           String?  @unique
+  emailVerified   Boolean  @default(false)
+  phoneVerified   Boolean  @default(false)
+  status          UserStatus @default(ACTIVE)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  customerProfile CustomerProfile?
+  driverProfile   DriverProfile?
+  sessions        Session[]
+  otpChallenges   OtpChallenge[]
+}
+
+model CustomerProfile {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model DriverProfile {
+  id                     String   @id @default(uuid())
+  userId                 String   @unique
+  user                   User     @relation(fields: [userId], references: [id])
+  online                 Boolean  @default(false)
+  rating                 Float    @default(5.0)
+  acceptanceRate         Float    @default(1.0)
+  stripeConnectAccountId String?
+  subscriptionStatus     SubscriptionStatus @default(TRIAL)
+  rateProfiles           DriverRateProfile[]
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+}
+
+model DriverRateProfile {
+  id                      String   @id @default(uuid())
+  driverId                String
+  serviceType             String
+  baseFare                Float
+  perKm                   Float
+  perMin                  Float
+  minimumFare             Float
+  cancellationFee         Float
+  graceWaitMinutes        Int
+  waitingPerMinAfterGrace Float
+  active                  Boolean @default(true)
+  driver                  DriverProfile @relation(fields: [driverId], references: [id])
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+}
+
+model OtpChallenge {
+  id           String   @id @default(uuid())
+  channel      String
+  destination  String
+  code         String
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+  user         User?    @relation(fields: [userId], references: [id])
+  userId       String?
+}
+
+model Session {
+  id           String   @id @default(uuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id])
+  refreshToken String
+  deviceId     String
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+}
+
+model RideRequest {
+  id             String   @id @default(uuid())
+  customerId     String
+  customer       User     @relation(fields: [customerId], references: [id])
+  status         RideStatus
+  pickupLabel    String?
+  pickupLat      Float
+  pickupLng      Float
+  dropoffLabel   String?
+  dropoffLat     Float
+  dropoffLng     Float
+  serviceType    String
+  idempotencyKey String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  rides          Ride[]
+  dispatchOffers DispatchOffer[]
+
+  @@unique([customerId, idempotencyKey])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Ride {
+  id          String   @id @default(uuid())
+  requestId   String
+  request     RideRequest @relation(fields: [requestId], references: [id])
+  driverId    String
+  driver      User     @relation(fields: [driverId], references: [id])
+  customerId  String
+  customer    User     @relation(fields: [customerId], references: [id])
+  status      RideStatus
+  price       Float
+  paymentStatus String @default("PENDING")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model DispatchOffer {
+  id          String   @id @default(uuid())
+  requestId   String
+  request     RideRequest @relation(fields: [requestId], references: [id])
+  driverId    String
+  status      OfferStatus
+  quotedPrice Float
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+
+  @@index([status])
+}
+
+model Event {
+  id        String   @id @default(uuid())
+  type      String
+  payload   Json
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
