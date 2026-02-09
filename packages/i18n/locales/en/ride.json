@@ -1,0 +1,9 @@
+{
+  "customerTitle": "Ride request",
+  "pickupPlaceholder": "Pickup",
+  "dropoffPlaceholder": "Dropoff",
+  "statusTitle": "Status",
+  "rideStatus": "Ride status",
+  "driverSearch": "Searching for a driver...",
+  "priceLabel": "Estimated price: {{price}}"
+}
